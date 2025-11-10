@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <title>A&A Burger – Spin & Vote</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #020617;
+      --accent: #fb923c;
+      --accent-strong: #f97316;
+      --accent-soft: #fff7ed;
+      --border-soft: #e5e7eb;
+      --text-main: #0f172a;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(251,146,60,0.26) 0, transparent 55%),
+        radial-gradient(circle at bottom right, rgba(56,189,248,0.22) 0, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #e5e7eb;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 20px;
+      padding: 0;
+      background: linear-gradient(135deg, #f97316, #fde68a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.55);
+      overflow: hidden;
+    }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .brand-info-top-small {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #cbd5f5;
+      font-weight: 600;
+    }
+
+    .brand-info-top-title {
+      font-size: 15px;
+      color: #e5e7eb;
+      font-weight: 700;
+    }
+
+    .user-badge {
+      font-size: 11px;
+      color: #cbd5f5;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.9);
+      font-size: 10px;
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.3);
+    }
+
+    .btn-link {
+      font-size: 10px;
+      color: #fbbf24;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    /* LAYOUT */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* CARD */
+    .card {
+      background: linear-gradient(145deg, rgba(248,250,252,0.98), rgba(255,247,237,0.98));
+      border-radius: 22px;
+      padding: 16px 14px;
+      box-shadow:
+        0 20px 45px rgba(15,23,42,0.55),
+        0 0 0 1px rgba(248,250,252,0.55);
+      color: var(--text-main);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(251,146,60,0.13), transparent 55%);
+      pointer-events: none;
+    }
+    .card-inner { position: relative; z-index: 1; }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tag-small {
+      font-size: 10px;
+      color: var(--text-muted);
+      background: #f3f4f6;
+      border-radius: 999px;
+      padding: 3px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    /* GACHA STRIP */
+    .gacha-wrapper {
+      margin-top: 10px;
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .gacha-window {
+      width: 260px;
+      height: 96px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, #ffffff, #fee2b7);
+      box-shadow:
+        0 18px 28px rgba(15,23,42,0.22),
+        0 0 0 1px rgba(248,250,252,0.9);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gacha-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 12px 10px; /* turun sikit nombor */
+      transform: translateX(0);
+    }
+
+    .gacha-item {
+      flex: 0 0 70px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fef3c7, #fed7aa);
+      box-shadow:
+        0 8px 16px rgba(15,23,42,0.18),
+        inset 0 0 0 1px rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* MARKER – anak panah sahaja */
+    .gacha-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      pointer-events: none;
+    }
+
+    .gacha-marker::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-bottom: 14px solid #ef4444;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.35));
+    }
+
+    .gacha-marker::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, rgba(239,68,68,0.75), transparent);
+    }
+
+    /* BUTTONS & RESULT */
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @keyframes spinBounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-3px); }
+    }
+
+    .btn-main {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #111827;
+      background: linear-gradient(135deg, var(--accent-strong), #fdba74);
+      box-shadow: 0 14px 28px rgba(248,113,22,0.45);
+      cursor: pointer;
+      text-transform: uppercase;
+      animation: spinBounce 1.2s ease-in-out infinite;
+    }
+    .btn-main:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 9px 18px rgba(248,113,22,0.35);
+      animation: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f9fafb;
+      background: #020617;
+      box-shadow: 0 10px 20px rgba(15,23,42,0.7);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+    .btn-secondary:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 7px 14px rgba(15,23,42,0.65);
+      filter: brightness(1.02);
+    }
+
+    .btn-disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    .hint-small {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .result-box {
+      margin-top: 8px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 8px 9px;
+      font-size: 11px;
+      color: #111827;
+      display: none;
+    }
+    .result-main { font-weight: 600; }
+    .result-sub {
+      margin-top: 3px;
+      font-size: 10px;
+      color: #6b7280;
+    }
+
+    /* RANKING */
+    .ranking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .ranking-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .ranking-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .ranking-time {
+      font-size: 9px;
+      color: #9ca3af;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .ranking-list {
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .ranking-item {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 6px 7px;
+      font-size: 11px;
+    }
+    .ranking-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .ranking-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ranking-medal { font-size: 14px; }
+    .ranking-area {
+      font-weight: 600;
+      color: #111827;
+    }
+    .ranking-votes {
+      font-weight: 600;
+      color: #1f2937;
+      font-size: 11px;
+    }
+
+    .ranking-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .ranking-bar-inner {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-strong), #facc15);
+      transition: width 0.3s ease;
+    }
+
+    .ranking-empty {
+      text-align: center;
+      font-size: 10px;
+      color: #9ca3af;
+      padding: 12px 4px;
+    }
+
+    /* MODAL FOLLOW PAGE & RESULT */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: #f9fafb;
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 22px 45px rgba(0,0,0,0.7);
+      color: #111827;
+    }
+    .modal-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .modal-body {
+      font-size: 11px;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+    .modal-countdown {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      background: #fffbeb;
+      border-radius: 12px;
+      padding: 6px 8px;
+      border: 1px solid #fef3c7;
+      margin-bottom: 8px;
+    }
+    .modal-countdown a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #b45309;
+    }
+    .modal-btn {
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      background: linear-gradient(135deg,#f97316,#fb923c);
+      color: #111827;
+      cursor: pointer;
+      transition: opacity 0.1s ease, transform 0.08s ease;
+    }
+    .modal-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .modal-btn:not(:disabled):active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 10px;
+      color: #9ca3af;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="brand-left">
+        <div class="brand-logo">
+          <img src="logoAA.png" alt="A&A Burger">
+        </div>
+        <div>
+          <div class="brand-info-top-small">A&A BURGER</div>
+          <div class="brand-info-top-title">Spin & Vote Free COD</div>
+          <div id="user-badge" class="user-badge">Memuatkan maklumat anda...</div>
+        </div>
+      </div>
+      <div style="text-align:right; display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Kempen sedang berjalan</span>
+        </div>
+        <button class="btn-link" onclick="window.location.href='index.html?edit=1'">
+          Tukar nama / no / kawasan
+        </button>
+      </div>
+    </div>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- LEFT: SPIN / GACHA -->
+      <section class="card">
+        <div class="card-inner">
+          <div class="card-title-row">
+            <div>
+              <div class="card-title">Spin & tambah undi</div>
+              <div id="spin-status-text" class="card-sub">
+                Memuatkan status spin...
+              </div>
+            </div>
+            <div class="tag-small">
+              <span class="tag-dot"></span>
+              <span>Live counter</span>
+            </div>
+          </div>
+
+          <div class="gacha-wrapper">
+            <div id="gacha-window" class="gacha-window">
+              <div id="gacha-strip" class="gacha-strip"></div>
+              <div class="gacha-marker"></div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="free-spin-btn" class="btn-main btn-disabled" disabled>
+              SPIN PERCUMA
+            </button>
+
+            <button id="bonus-ad-btn" class="btn-secondary btn-disabled" disabled>
+              Follow Page & bonus spin
+            </button>
+
+            <div class="hint-small">
+              Spin percuma: sekali sehari. Bonus spin: maksimum 2 kali sehari (dikira ikut nombor telefon, disimpan di server).
+            </div>
+
+            <div id="result-box" class="result-box">
+              <div id="result-main" class="result-main"></div>
+              <div id="result-sub" class="result-sub"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: RANKING -->
+      <section class="card">
+        <div class="card-inner">
+          <div class="ranking-header">
+            <div>
+              <div class="ranking-title">Ranking undian kawasan</div>
+              <div class="ranking-sub">
+                Jumlah vote dikira dari semua spin.
+              </div>
+            </div>
+          </div>
+
+          <div id="ranking-loading" class="ranking-empty">
+            Memuatkan data undian...
+          </div>
+
+          <div id="ranking-list" class="ranking-list" style="display:none;"></div>
+
+          <div id="ranking-time" class="ranking-time"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer-note">
+      © 2025 A&A Burger Limbang · Data undian & limit spin dikemas kini di server.
+    </div>
+  </div>
+
+  <!-- MODAL FOLLOW PAGE FB -->
+  <div id="ad-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-title">
+        <span>👍</span>
+        <span>Follow Page A&A Burger</span>
+      </div>
+      <div class="modal-body">
+        Untuk dapatkan <strong>bonus spin</strong>, sila follow page rasmi A&A Burger di Facebook.
+        Ranking kawasan & pengumuman Free COD akan dikongsi di sana.
+      </div>
+      <div class="modal-countdown">
+        <a href="https://www.facebook.com/share/17NxRtCkPp/" target="_blank" rel="noopener noreferrer">
+          Buka page Facebook A&A Burger
+        </a>
+      </div>
+      <button id="ad-done-btn" class="modal-btn">
+        Saya sudah follow, berikan bonus spin
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL RESULT TAHNIAH -->
+  <div id="result-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-title">
+        <span>🎉</span>
+        <span id="result-modal-title">Tahniah!</span>
+      </div>
+      <div id="result-modal-body" class="modal-body"></div>
+      <button id="result-modal-btn" class="modal-btn">
+        OK
+      </button>
+    </div>
+  </div>
+
+  <!-- AUDIO 11s -->
+  <audio id="spin-sound" src="spin-all.mp3" preload="auto"></audio>
+
+  <!-- Firebase SDK v8 -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <script>
+    // Firebase config
+    var firebaseConfig = {
+      apiKey: "AIzaSyA1vNDxzZhVBxZEvWYv1-FKRbhmC3ihowQ",
+      authDomain: "spin-bonus-2a68f.firebaseapp.com",
+      projectId: "spin-bonus-2a68f",
+      storageBucket: "spin-bonus-2a68f.firebasestorage.app",
+      messagingSenderId: "1057819767857",
+      appId: "1:1057819767857:web:4e3214d2f37a9179865110",
+      measurementId: "G-35SWZ2GTC9"
+    };
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+
+    const PRIZES = [
+      { label: "1", votes: 1 },
+      { label: "2", votes: 2 },
+      { label: "3", votes: 3 },
+      { label: "4", votes: 4 }
+    ];
+    const MAX_BONUS_SPINS = 2;
+
+    let currentUser = { name: "", phone: "", area: "" };
+
+    let spinning = false;
+    let spinSound = null;
+
+    let gachaStrip = null;
+    let gachaWindow = null;
+    let ITEM_STEP = 80;
+    const STRIP_REPEAT = 50;
+
+    // status spin harian dari Firestore
+    let currentSpinStatus = null; // {date, freeUsed, bonusUsed, phone}
+    let spinStatusLoading = false;
+
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+    }
+
+    function phoneKey(phone) {
+      const cleaned = (phone || "").replace(/[^0-9]/g, "");
+      return cleaned || "unknown";
+    }
+
+    function updateSpinUI() {
+      const statusText = document.getElementById("spin-status-text");
+      const freeBtn = document.getElementById("free-spin-btn");
+      const bonusBtn = document.getElementById("bonus-ad-btn");
+
+      if (!currentUser.phone) {
+        statusText.textContent = "Maklumat tiada. Sila kembali ke halaman daftar.";
+        freeBtn.classList.add("btn-disabled");
+        freeBtn.disabled = true;
+        bonusBtn.classList.add("btn-disabled");
+        bonusBtn.disabled = true;
+        return;
+      }
+
+      if (!currentSpinStatus || spinStatusLoading) {
+        statusText.textContent = "Memuatkan status spin dari server...";
+        freeBtn.classList.add("btn-disabled");
+        freeBtn.disabled = true;
+        bonusBtn.classList.add("btn-disabled");
+        bonusBtn.disabled = true;
+        return;
+      }
+
+      const st = currentSpinStatus;
+
+      statusText.textContent =
+        "Hari ini · Spin percuma: " +
+        (st.freeUsed ? "sudah guna" : "belum guna") +
+        " · Bonus: " + st.bonusUsed + "/" + MAX_BONUS_SPINS;
+
+      if (st.freeUsed) {
+        freeBtn.classList.add("btn-disabled");
+        freeBtn.disabled = true;
+      } else {
+        freeBtn.classList.remove("btn-disabled");
+        freeBtn.disabled = false;
+      }
+
+      if (st.bonusUsed >= MAX_BONUS_SPINS) {
+        bonusBtn.classList.add("btn-disabled");
+        bonusBtn.disabled = true;
+      } else {
+        bonusBtn.classList.remove("btn-disabled");
+        bonusBtn.disabled = false;
+      }
+    }
+
+    async function initSpinStatus() {
+      if (!currentUser.phone) {
+        currentSpinStatus = null;
+        updateSpinUI();
+        return;
+      }
+      spinStatusLoading = true;
+      updateSpinUI();
+
+      const id = phoneKey(currentUser.phone);
+      const docRef = db.collection("spinStatus").doc(id);
+      const today = todayKey();
+
+      try {
+        const snap = await docRef.get();
+        let st;
+        if (!snap.exists) {
+          st = { date: today, freeUsed: false, bonusUsed: 0, phone: currentUser.phone };
+          await docRef.set({
+            phone: currentUser.phone,
+            date: today,
+            freeUsed: false,
+            bonusUsed: 0,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        } else {
+          const data = snap.data() || {};
+          if (data.date !== today) {
+            st = { date: today, freeUsed: false, bonusUsed: 0, phone: currentUser.phone };
+            await docRef.set({
+              phone: currentUser.phone,
+              date: today,
+              freeUsed: false,
+              bonusUsed: 0,
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+          } else {
+            st = {
+              date: data.date || today,
+              freeUsed: !!data.freeUsed,
+              bonusUsed: data.bonusUsed || 0,
+              phone: data.phone || currentUser.phone
+            };
+          }
+        }
+        currentSpinStatus = st;
+      } catch (e) {
+        console.error("Gagal init spinStatus:", e);
+        // fallback: bagi satu hari kosong di UI supaya user masih boleh main (kalau rules Firestore bermasalah baru error waktu spin)
+        currentSpinStatus = { date: today, freeUsed: false, bonusUsed: 0, phone: currentUser.phone };
+      }
+
+      spinStatusLoading = false;
+      updateSpinUI();
+    }
+
+    function buildGachaStrip() {
+      gachaStrip  = document.getElementById("gacha-strip");
+      gachaWindow = document.getElementById("gacha-window");
+      if (!gachaStrip) return;
+
+      gachaStrip.innerHTML = "";
+      for (let r = 0; r < STRIP_REPEAT; r++) {
+        PRIZES.forEach(p => {
+          const d = document.createElement("div");
+          d.className = "gacha-item";
+          d.textContent = p.label;
+          gachaStrip.appendChild(d);
+        });
+      }
+      const first = gachaStrip.querySelector(".gacha-item");
+      if (first) {
+        const rect = first.getBoundingClientRect();
+        ITEM_STEP = rect.width + 8;
+      }
+    }
+
+    async function startSpin(mode) {
+      if (spinning) return;
+      if (!currentUser.phone || !currentUser.area) {
+        alert("Maklumat anda tiada. Sila daftar semula.");
+        return;
+      }
+
+      // baca & update limit dari Firestore dahulu
+      const id = phoneKey(currentUser.phone);
+      const docRef = db.collection("spinStatus").doc(id);
+      const today = todayKey();
+
+      let st;
+      try {
+        const snap = await docRef.get();
+        if (!snap.exists) {
+          st = { date: today, freeUsed: false, bonusUsed: 0, phone: currentUser.phone };
+        } else {
+          const data = snap.data() || {};
+          if (data.date !== today) {
+            st = { date: today, freeUsed: false, bonusUsed: 0, phone: currentUser.phone };
+          } else {
+            st = {
+              date: data.date || today,
+              freeUsed: !!data.freeUsed,
+              bonusUsed: data.bonusUsed || 0,
+              phone: data.phone || currentUser.phone
+            };
+          }
+        }
+
+        if (mode === "free") {
+          if (st.freeUsed) {
+            alert("Spin percuma hari ini sudah digunakan.");
+            currentSpinStatus = st;
+            updateSpinUI();
+            return;
+          }
+          st.freeUsed = true;
+        } else if (mode === "bonus") {
+          if (st.bonusUsed >= MAX_BONUS_SPINS) {
+            alert("Bonus spin maksimum hari ini sudah digunakan.");
+            currentSpinStatus = st;
+            updateSpinUI();
+            return;
+          }
+          st.bonusUsed += 1;
+        }
+
+        await docRef.set({
+          phone: st.phone,
+          date: st.date,
+          freeUsed: st.freeUsed,
+          bonusUsed: st.bonusUsed,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+
+        currentSpinStatus = st;
+        updateSpinUI();
+      } catch (e) {
+        console.error("Gagal update limit spin:", e);
+        alert("Maaf, masalah sambungan ke server. Cuba lagi sebentar lagi.");
+        return;
+      }
+
+      // kalau sampai sini, limit sudah dikemas kini & spin dibenarkan
+      if (spinSound) {
+        try {
+          spinSound.currentTime = 0;
+          spinSound.play().catch(() => {});
+        } catch (e) {}
+      }
+
+      animateStrip(mode);
+    }
+
+    function animateStrip(mode) {
+      if (!gachaStrip || !gachaWindow) return;
+      spinning = true;
+
+      gachaStrip.style.transition = "none";
+      gachaStrip.style.transform = "translateX(0px)";
+      void gachaStrip.offsetWidth;
+
+      const totalItems = gachaStrip.children.length;
+      const minIndex   = PRIZES.length * 5;
+      const maxIndex   = totalItems - PRIZES.length * 5;
+      const randomIndex = Math.max(
+        minIndex,
+        Math.min(maxIndex, Math.floor(Math.random() * totalItems))
+      );
+
+      const targetOffset = -(randomIndex * ITEM_STEP);
+
+      gachaStrip.style.transition = "transform 11s ease-out";
+      gachaStrip.style.transform  = "translateX(" + targetOffset + "px)";
+
+      function onEnd() {
+        gachaStrip.removeEventListener("transitionend", onEnd);
+        spinning = false;
+
+        const windowRect   = gachaWindow.getBoundingClientRect();
+        const windowCenter = windowRect.left + windowRect.width / 2;
+
+        let closestItem = null;
+        let closestDiff = Infinity;
+
+        Array.from(gachaStrip.children).forEach(function (item) {
+          const rect    = item.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const diff    = Math.abs(centerX - windowCenter);
+          if (diff < closestDiff) {
+            closestDiff = diff;
+            closestItem = item;
+          }
+        });
+
+        let prize = PRIZES[0];
+        if (closestItem) {
+          const label = closestItem.textContent.trim();
+          const found = PRIZES.find(p => p.label === label);
+          if (found) prize = found;
+        }
+
+        showResult(prize);
+        saveVote(prize, mode);
+      }
+
+      gachaStrip.addEventListener("transitionend", onEnd);
+    }
+
+    function showResult(prize) {
+      const box  = document.getElementById("result-box");
+      const main = document.getElementById("result-main");
+      const sub  = document.getElementById("result-sub");
+
+      const votes = prize.votes || 0;
+      const area  = currentUser.area;
+
+      main.textContent = "Kawasan " + area + " dapat: " + votes + " vote";
+      sub.textContent  = "Undi dimasukkan: " + votes + " vote untuk " + area + ".";
+      box.style.display = "block";
+
+      const modal   = document.getElementById("result-modal");
+      const titleEl = document.getElementById("result-modal-title");
+      const bodyEl  = document.getElementById("result-modal-body");
+
+      titleEl.textContent = "Tahniah, " + currentUser.name + "!";
+      bodyEl.textContent  =
+        "Kawasan " + area + " mendapat " + votes +
+        " vote daripada spin ini. Terima kasih kerana menyokong A&A Burger.";
+
+      modal.style.display = "flex";
+    }
+
+    function saveVote(prize, mode) {
+      const payload = {
+        name:  currentUser.name,
+        phone: currentUser.phone,
+        area:  currentUser.area,
+        prizeLabel: prize.label,
+        votes: prize.votes || 0,
+        extra: null,
+        mode:  mode,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      db.collection("votes").add(payload).catch(err => console.error(err));
+    }
+
+    function subscribeRanking() {
+      const loading   = document.getElementById("ranking-loading");
+      const list      = document.getElementById("ranking-list");
+      const timeLabel = document.getElementById("ranking-time");
+
+      db.collection("votes")
+        .orderBy("createdAt", "desc")
+        .limit(500)
+        .onSnapshot(function (snap) {
+          const counts = {
+            "Rangau": 0,
+            "Patiambun": 0,
+            "Taman Damai": 0,
+            "Bunga Raya": 0,
+            "Batu Biah": 0,
+            "Taman Cahaya": 0
+          };
+
+          snap.forEach(function (doc) {
+            const d    = doc.data();
+            const area = d.area;
+            const v    = d.votes || 0;
+            if (counts[area] != null) counts[area] += v;
+          });
+
+          const arr = Object.keys(counts).map(function (area) {
+            return { area: area, votes: counts[area] };
+          });
+          arr.sort(function (a, b) { return b.votes - a.votes; });
+
+          loading.style.display = "none";
+          list.style.display    = "flex";
+          list.innerHTML        = "";
+
+          const maxVotes = arr.reduce(function (m, r) {
+            return Math.max(m, r.votes);
+          }, 0) || 1;
+
+          if (arr.every(function (r) { return r.votes === 0; })) {
+            list.innerHTML =
+              '<div class="ranking-empty">Belum ada undian. Jadi orang pertama yang spin!</div>';
+          } else {
+            arr.forEach(function (row, idx) {
+              const item = document.createElement("div");
+              item.className = "ranking-item";
+
+              const topRow = document.createElement("div");
+              topRow.className = "ranking-row-top";
+
+              const left = document.createElement("div");
+              left.className = "ranking-left";
+
+              const medal = document.createElement("span");
+              medal.className = "ranking-medal";
+              medal.textContent =
+                idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : (idx + 1) + ".";
+              left.appendChild(medal);
+
+              const areaSpan = document.createElement("span");
+              areaSpan.className = "ranking-area";
+              areaSpan.textContent = row.area;
+              left.appendChild(areaSpan);
+
+              const votesSpan = document.createElement("span");
+              votesSpan.className = "ranking-votes";
+              votesSpan.textContent = row.votes + " vote";
+              topRow.appendChild(left);
+              topRow.appendChild(votesSpan);
+
+              const barOuter = document.createElement("div");
+              barOuter.className = "ranking-bar";
+
+              const barInner = document.createElement("div");
+              barInner.className = "ranking-bar-inner";
+              barInner.style.width = (row.votes / maxVotes * 100) + "%";
+
+              barOuter.appendChild(barInner);
+              item.appendChild(topRow);
+              item.appendChild(barOuter);
+
+              list.appendChild(item);
+            });
+          }
+
+          timeLabel.textContent = "Dikemas kini: " + new Date().toLocaleString();
+        });
+    }
+
+    function openAdModal() {
+      if (!currentUser.phone) {
+        alert("Sila daftar semula.");
+        return;
+      }
+      const modal = document.getElementById("ad-modal");
+      const btn   = document.getElementById("ad-done-btn");
+
+      modal.style.display = "flex";
+      btn.disabled = false;
+      btn.textContent = "Saya sudah follow, berikan bonus spin";
+
+      btn.onclick = function () {
+        modal.style.display = "none";
+        startSpin("bonus");
+      };
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const saved = localStorage.getItem("spinUser");
+      if (!saved) {
+        alert("Maklumat tiada. Sila daftar dahulu.");
+        window.location.href = "index.html";
+        return;
+      }
+      try {
+        currentUser = JSON.parse(saved);
+      } catch (e) {
+        alert("Ralat data. Sila daftar semula.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      if (!currentUser.name || !currentUser.phone || !currentUser.area) {
+        alert("Maklumat tidak lengkap. Sila daftar semula.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      document.getElementById("user-badge").textContent =
+        "Hai " + currentUser.name + " · Kawasan: " + currentUser.area;
+
+      spinSound = document.getElementById("spin-sound");
+
+      buildGachaStrip();
+
+      document.getElementById("free-spin-btn")
+        .addEventListener("click", function () { startSpin("free"); });
+      document.getElementById("bonus-ad-btn")
+        .addEventListener("click", function () { openAdModal(); });
+
+      document.getElementById("result-modal-btn").addEventListener("click", function () {
+        document.getElementById("result-modal").style.display = "none";
+      });
+
+      await initSpinStatus();  // baca limit dari Firestore
+      subscribeRanking();
+    });
+  </script>
+</body>
+</html>
